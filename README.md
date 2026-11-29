@@ -41,9 +41,9 @@ Déclik ne lit pas vos conversations et ne s'y connecte pas automatiquement.
 
 ## Version hébergée et favoris Chrome
 
-La [version hébergée](https://declik-webcam.super-tiger-9910.chatgpt.site) est
-actuellement réservée au compte ChatGPT de son propriétaire. Pour les lecteurs,
-la version téléchargeable ci-dessus fonctionne sans cet accès.
+[Ouvrir Déclik sur nferon.fr](https://nferon.fr/declik/) : l'application est
+accessible directement, sans téléchargement et sans compte propre à Déclik.
+Autorisez la caméra dans votre navigateur pour prendre les photos.
 
 Le dossier `dist/` peut être déposé sur un hébergement **HTTPS**, à la racine
 ou dans un sous-dossier. Il n'y a aucune compilation ni serveur applicatif.
