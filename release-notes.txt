@@ -1,0 +1,16 @@
+Déclik 1.2 — copie exacte de la version web
+
+Cette version reprend à l'identique le fichier applicatif de Déclik 1.2 publié
+le 19 novembre 2026. Aucun changement de comportement n'a été ajouté.
+
+Télécharger Declik-1.2.zip, extraire l'archive et ouvrir index.html dans Edge
+ou Chrome. Autoriser la caméra, prendre une photo, puis la coller dans ChatGPT.
+
+Fonctions : galerie de six photos sans remplacement automatique, copie simple
+ou groupée, export PNG, résolution réelle et réglages de mise au point
+compatibles avec le matériel et le navigateur.
+
+Les photos restent locales à la session. Aucun envoi automatique et aucun micro.
+
+Le contrôle scripts/verify.cjs vérifie l'empreinte SHA-256 du fichier applicatif
+et sa syntaxe JavaScript. Le test webcam et presse-papiers dépend du navigateur.
