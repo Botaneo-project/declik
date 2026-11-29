@@ -1,0 +1,37 @@
+DÉCLIK — Version 1.2
+
+1. Extraire toute l’archive dans un dossier.
+2. Ouvrir index.html dans Microsoft Edge ou Google Chrome.
+   Dans le ZIP du dépôt GitHub, le fichier est situé dans le dossier dist.
+3. Cliquer sur « Activer la caméra » et autoriser son utilisation.
+4. Cliquer sur l’aperçu ou « Prendre et copier la photo ».
+5. Dans une conversation ChatGPT, cliquer dans le message et faire Ctrl+V.
+   Ajouter sa question puis envoyer le message.
+
+PLUSIEURS PHOTOS
+« Copier toutes les photos » copie une seule planche numérotée, dans l’ordre
+de prise. La galerie contient au maximum six photos. À six, retirer une photo
+pour continuer : aucune photo n’est remplacée automatiquement.
+« Retirer » enlève la photo de la galerie, pas du presse-papiers ni des fichiers
+déjà enregistrés. Fermer ou recharger la page efface la galerie.
+
+QUALITÉ
+Le volet « Qualité et mise au point » affiche la résolution réellement utilisée.
+L’outil demande 1920 × 1080 ; la caméra et le navigateur choisissent le résultat.
+L’autofocus et le réglage manuel apparaissent seulement s’ils sont accessibles.
+En mode manuel, la mise au point reste fixe jusqu’au prochain réglage.
+Une webcam compatible n’assure pas que tous ses réglages seront disponibles
+dans tous les navigateurs. Aucun agrandissement artificiel des photos seules.
+
+CONFIDENTIALITÉ ET DÉPANNAGE
+Pas d’installation, de compte, de clé API, de serveur ni de connexion nécessaire
+pour prendre les photos. Le micro n’est pas utilisé. Aucun envoi automatique.
+Les images sont transmises à ChatGPT seulement après collage et envoi par vous.
+Si la copie est refusée, essayer Edge ou Chrome, ou utiliser « Enregistrer »
+sous une photo, puis joindre le fichier au message.
+Si la caméra est occupée, fermer les autres applications qui l’utilisent.
+
+TEST À EFFECTUER
+Activer la webcam, vérifier aperçu et résolution, prendre une photo et la
+coller dans ChatGPT. Essayer aussi la copie groupée et la limite de six photos.
+Si les commandes de mise au point apparaissent, vérifier leur effet visuel.

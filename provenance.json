@@ -1,0 +1,11 @@
+{
+  "application": "Déclik",
+  "version": "1.2",
+  "reference_source_commit": "568339db31972963e399b49543d063290d10a09c",
+  "reference_publication_date": "2026-11-19",
+  "files": {
+    "dist/index.html": {
+      "sha256": "675a58c6bcccbce17a59fa44888b50eaa94b63ebba15bbac3962c986c2a7bff7"
+    }
+  }
+}

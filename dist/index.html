@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Déclik · Webcam</title>
+<meta name="description" content="Prenez des photos avec votre webcam et collez-les dans ChatGPT. Les photos restent sur votre appareil.">
+<meta name="theme-color" content="#285d45">
+<style>
+:root{font:16px system-ui,sans-serif;color:#20372e;background:#f3f4ee}*{box-sizing:border-box}body{margin:0}main{max-width:1080px;margin:auto;padding:32px 24px}header{display:flex;align-items:center;justify-content:space-between;gap:20px}h1{font-size:32px;letter-spacing:-1px;margin:8px 0}p{line-height:1.6;color:#52645b}.badge{font-size:13px;border:1px solid #cbd5c8;border-radius:30px;padding:8px 12px}.layout{display:grid;grid-template-columns:1.7fr 1fr;gap:22px;margin-top:25px}.panel{background:white;border:1px solid #dce2d8;border-radius:22px;padding:20px}.viewer{background:#192a23;border-radius:14px;aspect-ratio:4/3;position:relative;overflow:hidden;display:grid;place-items:center;color:#dde8dc}.viewer video{width:100%;height:100%;object-fit:contain;position:absolute}.viewer span{padding:22px;text-align:center}button,select,a.download{font:inherit;border:1px solid #ccd6ca;border-radius:12px;background:white;padding:12px 16px;color:#20372e}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button.primary{background:#285d45;border-color:#285d45;color:white}.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}select{width:100%;margin:8px 0}label{font-size:14px}h2{font-size:19px;margin:0 0 12px}#status{min-height:52px;padding:12px 0;font-size:14px;line-height:1.5}#photos{display:grid;gap:16px}.photo{border-top:1px solid #e3e7de;padding-top:15px}.photo img{width:100%;max-height:230px;object-fit:contain;background:#edf0e9;border-radius:10px}.photo .controls>*{font-size:13px;padding:9px 12px}.download{text-decoration:none;display:inline-block}small{color:#52645b;line-height:1.6;display:block}.step{font-size:14px;background:#edf3e9;border-radius:12px;padding:14px;margin:14px 0}#empty{font-size:14px}footer{margin-top:20px;font-size:13px;color:#52645b}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #aebf65;outline-offset:3px}@media(max-width:740px){.layout{grid-template-columns:1fr}header{align-items:start}.badge{max-width:135px}main{padding:20px 14px}h1{font-size:27px}}
+/* Keep the shutter and preview together, including on shorter screens. */
+main{padding:18px 20px}h1{font-size:28px;margin:4px 0}header p{margin:4px 0}.layout{margin-top:14px;gap:16px}.panel{padding:16px}.viewer{aspect-ratio:16/9;max-height:55vh}.controls{margin-top:10px}.camera-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}.camera-bar select{width:auto;max-width:100%;margin:0;padding:8px 12px}.camera-bar small{font-size:13px}#status{min-height:0;padding:10px 0}.shutter-bar{margin:0 0 10px}.shutter-bar .primary{flex:1}footer{margin-top:12px}.viewer:focus-visible{outline:3px solid #aebf65;outline-offset:3px}
+</style>
+<main>
+<header><div><small>DÉCLIK</small><h1>Montre-moi ce que tu vois.</h1><p>Des photos, puis on en parle dans ChatGPT.</p></div><span class="badge">Clique sur l’aperçu pour prendre une photo</span></header>
+<div class="layout"><section class="panel" aria-label="Webcam">
+<div class="controls shutter-bar"><button id="capture" class="primary" disabled>Prendre et copier la photo</button></div>
+<div class="viewer" id="shutter" role="button" tabindex="0" aria-label="Prendre et copier une photo depuis l’aperçu" style="cursor:pointer"><span id="placeholder">Active ta caméra pour préparer la photo.</span><video id="video" autoplay playsinline muted></video></div>
+<div class="controls"><button id="start" class="primary">Activer la caméra</button><button id="stop" disabled>Éteindre</button></div>
+<div class="camera-bar"><label for="camera" id="cameraLabel" hidden>Caméra</label><select id="camera" hidden disabled><option>Caméra par défaut</option></select><small id="cameraInfo">La caméra sera identifiée à l’activation.</small></div>
+<details style="margin:10px 0"><summary style="cursor:pointer">Qualité et mise au point</summary><small id="resolution">Active la caméra pour lire sa résolution réelle.</small><div id="focusControls" hidden><label for="focusMode">Mise au point</label><select id="focusMode"></select><div id="focusManual" hidden><label for="focusDistance">Réglage manuel</label><input id="focusDistance" type="range" style="width:100%"><small>Déplace le curseur en observant la netteté de ton sujet.</small></div></div><small id="focusInfo">Les réglages disponibles dépendent de la webcam et du navigateur.</small></details>
+<div id="status" role="status" aria-live="polite">La caméra est éteinte.</div><small>Le micro n’est pas utilisé. Les photos restent dans cette fenêtre et dans ton presse-papiers. Rien n’est envoyé automatiquement.</small></section>
+<aside class="panel"><h2>À montrer dans notre conversation</h2><strong id="count" role="status">0/6 photos</strong><small id="limit" hidden>Galerie pleine : copie ou enregistre tes photos, puis retire-en une pour continuer. Aucune photo ne sera remplacée.</small><div class="step">Prends tes photos, puis clique sur <strong>Copier toutes les photos</strong>. Reviens dans ChatGPT et fais <strong>Ctrl + V</strong> : tu colles une seule image qui les regroupe, dans l’ordre de prise.</div><button id="copyAll" class="primary" disabled>Copier toutes les photos (0)</button><small style="margin-top:10px">Les photos sont regroupées en une planche numérotée. Tu peux aussi copier chaque photo séparément.</small><p id="empty">Tes photos apparaîtront ici. Elles disparaissent quand tu fermes ou recharges cette page.</p><div id="photos"></div></aside></div>
+<details class="panel" style="margin-top:14px"><summary style="cursor:pointer">Retrouver Déclik sur mes autres appareils</summary><p>Sur Chrome, ajoute cette page aux favoris avec <strong>Ctrl + D</strong> (ou <strong>⌘ + D</strong> sur Mac). Utilise le même compte Google sur tes autres appareils et active la synchronisation des favoris dans Chrome.</p><p>Ouvre ensuite le favori Déclik : tu retrouves la même application à jour, sans copier de fichier. Chaque appareil demandera son autorisation d’accès à la caméra.</p><small>Seul le lien vers l’application est synchronisé par Chrome. Les photos restent dans cette fenêtre : elles ne sont ni transférées à tes autres appareils, ni envoyées au serveur. Sur un appareil tactile, utilise le menu du navigateur pour ajouter un favori.</small></details>
+<footer>Déclik · Version 1.2 · Photos traitées sur cet appareil · Jusqu’à 6 photos par session, sans remplacement automatique.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let stream=null,starting=false,sequence=0,capturing=false;
+const photos=[];
+const status=message=>{$('status').textContent=message;};
+function updateCount(){$('copyAll').disabled=photos.length===0;$('copyAll').textContent=`Copier toutes les photos (${photos.length})`;$('count').textContent=`${photos.length}/6 photos`;$('limit').hidden=photos.length<6;$('capture').disabled=!stream||capturing||photos.length>=6;$('shutter').setAttribute('aria-disabled',String($('capture').disabled));}
+function stop(){if(stream)stream.getTracks().forEach(track=>track.stop());stream=null;$('video').srcObject=null;$('stop').disabled=true;$('capture').disabled=true;$('camera').disabled=true;$('placeholder').hidden=false;$('focusControls').hidden=true;$('resolution').textContent='Caméra éteinte.';$('focusInfo').textContent='Active la caméra pour détecter ses réglages.';updateCount();}
+function setupQuality(){
+ const track=stream.getVideoTracks()[0],settings=track.getSettings();
+ $('resolution').textContent=`Résolution réelle : ${settings.width||$('video').videoWidth} × ${settings.height||$('video').videoHeight} pixels${settings.frameRate?` · ${Math.round(settings.frameRate)} images/s`:''}. Capture PNG sans compression avec perte.`;
+ const caps=track.getCapabilities?.()||{},modes=caps.focusMode||[];
+ const manual=modes.includes('manual')&&caps.focusDistance;
+ const options=[];if(modes.includes('continuous'))options.push(new Option('Autofocus continu','continuous'));if(manual)options.push(new Option('Mise au point manuelle / fixe','manual'));
+ $('focusMode').replaceChildren(...options);$('focusControls').hidden=!options.length;
+ $('focusInfo').textContent=options.length?'Seules les commandes annoncées par ta caméra sont proposées.':'Cette caméra ou ce navigateur ne permet pas de régler la mise au point ici. Son fonctionnement actuel est conservé.';
+ if(manual){const range=caps.focusDistance;$('focusDistance').min=range.min;$('focusDistance').max=range.max;$('focusDistance').step=range.step>0?range.step:'any';$('focusDistance').value=settings.focusDistance??range.min;}
+ $('focusMode').value=options.some(o=>o.value===settings.focusMode)?settings.focusMode:options[0]?.value||'';
+ $('focusManual').hidden=!manual||$('focusMode').value!=='manual';
+}
+async function applyFocus(){
+ if(!stream)return;const track=stream.getVideoTracks()[0];$('focusMode').disabled=true;$('focusDistance').disabled=true;
+ try{const constraint={focusMode:$('focusMode').value};if(constraint.focusMode==='manual')constraint.focusDistance=Number($('focusDistance').value);await track.applyConstraints({advanced:[constraint]});if(stream?.getVideoTracks()[0]===track){setupQuality();status('Mise au point réglée. Vérifie la netteté dans l’aperçu.');}}
+ catch{if(stream?.getVideoTracks()[0]===track){setupQuality();status('Ce réglage a été refusé par la caméra. La mise au point actuelle est conservée.');}}
+ finally{$('focusMode').disabled=false;$('focusDistance').disabled=false;}
+}
+$('focusMode').onchange=applyFocus;$('focusDistance').onchange=applyFocus;
+async function start(deviceId){
+ if(starting)return;starting=true;$('start').disabled=true;stop();status('Ouverture de la caméra…');
+ try{
+  if(!navigator.mediaDevices?.getUserMedia)throw new Error('unsupported');
+  stream=await navigator.mediaDevices.getUserMedia({audio:false,video:deviceId?{deviceId:{exact:deviceId},width:{ideal:1920},height:{ideal:1080}}:{width:{ideal:1920},height:{ideal:1080}}});
+  $('video').srcObject=stream;await $('video').play();
+  $('placeholder').hidden=true;$('stop').disabled=false;$('capture').disabled=false;
+  const devices=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');
+  $('camera').replaceChildren(...devices.map((d,i)=>new Option(d.label||`Caméra ${i+1}`,d.deviceId)));
+  $('camera').value=stream.getVideoTracks()[0].getSettings().deviceId||'';$('camera').disabled=devices.length<2;
+  $('camera').hidden=devices.length<2;$('cameraLabel').hidden=devices.length<2;
+  $('cameraInfo').hidden=devices.length>1;
+  $('cameraInfo').textContent=`${stream.getVideoTracks()[0].label||'Webcam'} · Une seule caméra détectée`;
+  try{setupQuality();}catch{$('focusControls').hidden=true;$('focusInfo').textContent='Les réglages de mise au point ne sont pas accessibles dans ce navigateur.';}
+  updateCount();
+  status('Prêt. Cadre ton sujet, puis prends une photo.');
+ }catch(error){stop();status(error.name==='NotAllowedError'?'Accès refusé. Autorise la caméra dans les réglages du navigateur, puis réessaie.':error.name==='NotFoundError'?'Aucune caméra détectée. Branche ta webcam, puis réessaie.':error.name==='NotReadableError'?'Caméra indisponible. Ferme les autres applications qui l’utilisent et réessaie.':'Impossible d’ouvrir la caméra. Utilise Edge ou Chrome depuis le lanceur fourni.');}
+ finally{starting=false;$('start').disabled=false;}
+}
+async function copy(blob){if(!navigator.clipboard?.write||!window.ClipboardItem)throw new Error('clipboard unavailable');await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);}
+function addPhoto(blob){
+ if(photos.length>=6)return;
+ const item={blob,url:URL.createObjectURL(blob)};photos.unshift(item);
+ const card=document.createElement('div');card.className='photo';item.card=card;
+ const img=document.createElement('img');img.src=item.url;img.alt=`Photo ${++sequence} prise à ${new Date().toLocaleTimeString('fr-FR')}`;
+ const actions=document.createElement('div');actions.className='controls';
+ const btn=document.createElement('button');btn.textContent='Copier';btn.onclick=async()=>{try{await copy(blob);status('Photo copiée. Reviens dans ChatGPT et fais Ctrl + V.');}catch{status('Copie refusée. Utilise « Enregistrer », puis joins le fichier dans ChatGPT.');}};
+ const save=document.createElement('a');save.className='download';save.textContent='Enregistrer';save.href=item.url;save.download=`webcam-${Date.now()}.png`;
+ const del=document.createElement('button');del.textContent='Retirer';del.onclick=()=>{photos.splice(photos.indexOf(item),1);URL.revokeObjectURL(item.url);card.remove();$('empty').hidden=photos.length>0;updateCount();};
+ actions.append(btn,save,del);card.append(img,actions);$('photos').prepend(card);$('empty').hidden=true;
+ updateCount();
+}
+$('start').onclick=()=>start();$('stop').onclick=()=>{stop();status('Caméra éteinte. Tu peux toujours copier les photos déjà prises.');};$('camera').onchange=()=>start($('camera').value);
+$('capture').onclick=async()=>{
+ if($('capture').disabled)return;
+ if(!stream||!$('video').videoWidth){status('Attends que l’aperçu de la caméra soit prêt.');return;}
+ capturing=true;updateCount();
+ try{
+ const canvas=document.createElement('canvas');canvas.width=$('video').videoWidth;canvas.height=$('video').videoHeight;canvas.getContext('2d').drawImage($('video'),0,0);
+ const blobPromise=new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('capture')),'image/png'));
+ // Start clipboard access during the click to preserve browser user activation.
+ let copyPromise=null;
+ if(navigator.clipboard?.write&&window.ClipboardItem){try{copyPromise=navigator.clipboard.write([new ClipboardItem({'image/png':blobPromise})]).then(()=>true,()=>false);}catch{copyPromise=Promise.resolve(false);}}
+ const blob=await blobPromise;addPhoto(blob);
+ const copied=copyPromise?await copyPromise:false;
+ status(copied?'Photo copiée ! Reviens dans ChatGPT et fais Ctrl + V.':'Photo prête. Clique sur « Copier » sous la photo pour la mettre dans le presse-papiers.');
+ }catch{status('La photo n’a pas pu être prise. Réessaie.');}finally{capturing=false;updateCount();}
+};
+$('shutter').onclick=()=>{if(!stream){status('Active d’abord la caméra avec le bouton ci-dessous.');return;}if(photos.length>=6){status('Galerie pleine : retire une photo pour en prendre une nouvelle. Aucune photo n’a été remplacée.');return;}$('capture').click();};
+$('shutter').onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();$('shutter').click();}};
+async function makeSheet(blobs){
+ const images=await Promise.all(blobs.map(blob=>createImageBitmap(blob)));
+ try{
+ const cols=images.length===1?1:2,rows=Math.ceil(images.length/cols),gap=20,label=44;
+ const width=Math.min(1920,Math.max(...images.map(i=>i.width)));
+ const height=Math.ceil(Math.max(...images.map(i=>i.height*width/i.width)));
+ const canvas=document.createElement('canvas');canvas.width=cols*width+(cols+1)*gap;canvas.height=rows*(height+label)+(rows+1)*gap;
+ const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.font='26px sans-serif';
+ images.forEach((img,i)=>{const x=gap+(i%cols)*(width+gap),y=gap+Math.floor(i/cols)*(height+label+gap);ctx.fillStyle='#20372e';ctx.fillText(`Photo ${i+1}`,x,y+30);const scale=Math.min(width/img.width,height/img.height);ctx.drawImage(img,x+(width-img.width*scale)/2,y+label+(height-img.height*scale)/2,img.width*scale,img.height*scale);});
+ return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('sheet')),'image/png'));
+ }finally{images.forEach(img=>img.close());}
+}
+$('copyAll').onclick=async()=>{
+ const blobs=photos.slice().reverse().map(p=>p.blob);if(!blobs.length)return;
+ $('copyAll').disabled=true;status('Préparation de la planche de photos…');
+ try{
+ if(!navigator.clipboard?.write||!window.ClipboardItem)throw new Error('clipboard');
+ const sheet=makeSheet(blobs);
+ await navigator.clipboard.write([new ClipboardItem({'image/png':sheet})]);
+ status(`${blobs.length} photo(s) copiée(s) dans une seule image. Reviens dans ChatGPT et fais Ctrl + V.`);
+ }catch{status('Copie groupée refusée par le navigateur. Réessaie dans Edge ou Chrome, ou copie les photos séparément.');}
+ finally{updateCount();}
+};
+window.addEventListener('pagehide',()=>{stop();photos.forEach(p=>URL.revokeObjectURL(p.url));});
+</script>
+</html>

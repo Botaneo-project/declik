@@ -1,0 +1,4 @@
+dist/index.html -text
+*.md text eol=lf
+*.json text eol=lf
+*.cjs text eol=lf

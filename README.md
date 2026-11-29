@@ -1,0 +1,73 @@
+# Déclik — une photo, un copier-coller, une question
+
+Déclik utilise la webcam pour photographier ce que vous voulez montrer à ChatGPT.
+Cliquez sur l'aperçu ou sur **Prendre et copier la photo**, puis collez l'image
+dans votre conversation avec **Ctrl + V** et envoyez votre question.
+
+Ce dépôt contient la **version 1.2**, avec le fichier applicatif identique octet
+pour octet à celui de la version web publiée le 19 novembre 2026.
+La référence source et l'empreinte de ce fichier figurent dans `provenance.json`.
+
+## Télécharger et utiliser
+
+Téléchargez [Déclik 1.2](https://github.com/Botaneo-project/declik/releases/tag/v1.2.0),
+extrayez le ZIP et ouvrez **index.html** dans Edge ou Chrome.
+Autorisez ensuite l'accès à la caméra. Aucun logiciel supplémentaire, compte
+propre à Déclik ou clé API n'est nécessaire pour cette version locale.
+
+En téléchargeant le dépôt avec **Code > Download ZIP**, ouvrez plutôt
+**dist/index.html** après extraction. Sur Mac, utilisez **⌘ + V** pour coller.
+
+## Fonctions
+
+- Capture au clic sur l'aperçu ou sur le bouton.
+- Choix de la caméra lorsque plusieurs sont détectées.
+- Galerie de six photos au maximum ; aucune photo n'est remplacée automatiquement.
+- Copie d'une photo ou de toute la galerie sous forme d'une seule planche numérotée.
+- Enregistrement individuel en PNG.
+- Affichage de la résolution réelle.
+- Autofocus ou mise au point manuelle uniquement si le navigateur et la caméra
+  exposent ces réglages.
+
+## Données et confidentialité
+
+Les images sont traitées en mémoire dans le navigateur. Déclik n'envoie aucune
+photo à un serveur et n'utilise pas le microphone. Les photos disparaissent
+de la galerie lorsque la page est fermée ou rechargée. Les fichiers enregistrés
+et le contenu du presse-papiers ne sont pas effacés par cette fermeture.
+
+Le collage puis l'envoi du message dans ChatGPT restent à votre initiative.
+Déclik ne lit pas vos conversations et ne s'y connecte pas automatiquement.
+
+## Version hébergée et favoris Chrome
+
+La [version hébergée](https://declik-webcam.super-tiger-9910.chatgpt.site) est
+actuellement réservée au compte ChatGPT de son propriétaire. Pour les lecteurs,
+la version téléchargeable ci-dessus fonctionne sans cet accès.
+
+Le dossier `dist/` peut être déposé sur un hébergement **HTTPS**, à la racine
+ou dans un sous-dossier. Il n'y a aucune compilation ni serveur applicatif.
+Ajoutez l'adresse publiée aux favoris Chrome : avec le même compte Google et
+la synchronisation des favoris activée, le lien est accessible sur les autres
+appareils. Les photos et les permissions de caméra ne sont pas synchronisées.
+
+## Compatibilité et tests
+
+La capture et le collage ont été essayés par l'auteur avec une Logitech C920.
+Les autres combinaisons de webcam et de navigateur restent à tester.
+L'outil demande 1920 × 1080 ; la résolution obtenue dépend du matériel.
+
+Si le presse-papiers est refusé, utilisez **Copier** sous la photo ou
+**Enregistrer**, puis joignez le fichier à votre message. Si la caméra ne
+démarre pas, vérifiez les permissions et fermez les applications qui l'utilisent.
+Sur un hébergement, une adresse HTTPS est nécessaire pour l'accès à la caméra.
+
+Pour vérifier l'intégrité et la syntaxe de la copie de référence, avec Node.js :
+
+```sh
+node scripts/verify.cjs
+```
+
+Ce contrôle n'utilise pas de webcam et ne remplace pas le test dans le navigateur.
+Pour signaler un problème, indiquez navigateur, système, webcam et étapes
+dans les [issues du dépôt](https://github.com/Botaneo-project/declik/issues).
