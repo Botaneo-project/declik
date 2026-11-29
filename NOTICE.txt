@@ -1,4 +1,4 @@
-DÉCLIK — Version 1.2
+DÉCLIK — Version 1.2.1
 
 1. Extraire toute l’archive dans un dossier.
 2. Ouvrir index.html dans Microsoft Edge ou Google Chrome.

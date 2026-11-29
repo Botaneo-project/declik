@@ -1,16 +1,12 @@
-Déclik 1.2 — copie exacte de la version web
+Déclik 1.2.1 — correction de l’avertissement de galerie
 
-Cette version reprend à l'identique le fichier applicatif de Déclik 1.2 publié
-le 19 novembre 2026. Aucun changement de comportement n'a été ajouté.
+Le message « Galerie pleine » reste masqué tant que la galerie contient moins
+de six photos. Une règle de présentation neutralisait auparavant le masquage
+sur certains textes, notamment à 0/6 ou à 2/6.
 
-Télécharger Declik-1.2.zip, extraire l'archive et ouvrir index.html dans Edge
-ou Chrome. Autoriser la caméra, prendre une photo, puis la coller dans ChatGPT.
+Le correctif respecte également le masquage des autres contrôles conditionnels.
+La capture, la copie et la limite de six photos conservent leur fonctionnement.
 
-Fonctions : galerie de six photos sans remplacement automatique, copie simple
-ou groupée, export PNG, résolution réelle et réglages de mise au point
-compatibles avec le matériel et le navigateur.
-
-Les photos restent locales à la session. Aucun envoi automatique et aucun micro.
-
-Le contrôle scripts/verify.cjs vérifie l'empreinte SHA-256 du fichier applicatif
-et sa syntaxe JavaScript. Le test webcam et presse-papiers dépend du navigateur.
+Vérifications : intégrité du fichier, syntaxe JavaScript, états 0/6, 2/6, 5/6,
+6/6 et retour après retrait. Affichage masqué à 0/6 confirmé dans le navigateur
+sur https://nferon.fr/declik/.

@@ -1,11 +1,13 @@
 {
   "application": "Déclik",
-  "version": "1.2",
+  "version": "1.2.1",
   "reference_source_commit": "568339db31972963e399b49543d063290d10a09c",
   "reference_publication_date": "2026-11-19",
   "files": {
     "dist/index.html": {
-      "sha256": "675a58c6bcccbce17a59fa44888b50eaa94b63ebba15bbac3962c986c2a7bff7"
+      "sha256": "b8cc7d8c8435daa2b97ae9ae25db2b05fbfeafdd14bcfb606f44852f59b5403a"
     }
-  }
+  },
+  "patch_description": "Respecter les éléments masqués : galerie pleine visible uniquement à 6/6.",
+  "patch_date": "2026-11-29"
 }

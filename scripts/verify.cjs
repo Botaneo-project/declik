@@ -14,4 +14,4 @@ for (const [file, expected] of Object.entries(provenance.files)) {
     new Function(script[1]);
   }
 }
-console.log('OK : copie exacte de Déclik 1.2 et syntaxe JavaScript valide.');
+console.log(`OK : intégrité de Déclik ${provenance.version} et syntaxe JavaScript valide.`);

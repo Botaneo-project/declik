@@ -4,13 +4,14 @@ Déclik utilise la webcam pour photographier ce que vous voulez montrer à ChatG
 Cliquez sur l'aperçu ou sur **Prendre et copier la photo**, puis collez l'image
 dans votre conversation avec **Ctrl + V** et envoyez votre question.
 
-Ce dépôt contient la **version 1.2**, avec le fichier applicatif identique octet
-pour octet à celui de la version web publiée le 19 novembre 2026.
-La référence source et l'empreinte de ce fichier figurent dans `provenance.json`.
+Ce dépôt contient la **version 1.2.1**, issue de la version web 1.2 publiée le
+19 novembre 2026. Le correctif respecte les éléments masqués : le message
+« Galerie pleine » apparaît uniquement à six photos. La référence source de
+la version initiale et l'empreinte actuelle figurent dans `provenance.json`.
 
 ## Télécharger et utiliser
 
-Téléchargez [Déclik 1.2](https://github.com/Botaneo-project/declik/releases/tag/v1.2.0),
+Téléchargez [Déclik 1.2.1](https://github.com/Botaneo-project/declik/releases/tag/v1.2.1),
 extrayez le ZIP et ouvrez **index.html** dans Edge ou Chrome.
 Autorisez ensuite l'accès à la caméra. Aucun logiciel supplémentaire, compte
 propre à Déclik ou clé API n'est nécessaire pour cette version locale.
