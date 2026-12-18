@@ -8,7 +8,7 @@ assert.match(html, /\[hidden\]\s*\{\s*display\s*:\s*none\s*!important\s*\}/);
 const elements = new Map();
 const context = {
   document: {getElementById(id) {
-    if (!elements.has(id)) elements.set(id, {setAttribute() {}});
+    if (!elements.has(id)) elements.set(id, {setAttribute() {},addEventListener() {}});
     return elements.get(id);
   }},
   window: {addEventListener() {}}

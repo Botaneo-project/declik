@@ -1,4 +1,4 @@
-DÉCLIK — Version 1.2.1
+DÉCLIK — Version 1.3.0
 
 1. Extraire toute l’archive dans un dossier.
 2. Ouvrir index.html dans Microsoft Edge ou Google Chrome.
@@ -9,11 +9,24 @@ DÉCLIK — Version 1.2.1
    Ajouter sa question puis envoyer le message.
 
 PLUSIEURS PHOTOS
+Cliquer sur une miniature pour l'agrandir. Cliquer sur la grande image pour
+alterner entre taille réelle et ajustement à la fenêtre. Échap ferme l'aperçu.
 « Copier toutes les photos » copie une seule planche numérotée, dans l’ordre
 de prise. La galerie contient au maximum six photos. À six, retirer une photo
 pour continuer : aucune photo n’est remplacée automatiquement.
 « Retirer » enlève la photo de la galerie, pas du presse-papiers ni des fichiers
 déjà enregistrés. Fermer ou recharger la page efface la galerie.
+Le navigateur affiche un avertissement avant de quitter une galerie non vide
+lorsque cette fonction est prise en charge. Ce n'est pas une sauvegarde.
+
+CAMÉRA À L'OUVERTURE
+Cocher « Activer automatiquement la caméra à l’ouverture » pour mémoriser
+ce choix dans ce navigateur. L'option est désactivée au premier lancement.
+Si la caméra est déjà autorisée par le navigateur, elle démarre à la prochaine
+ouverture. Sinon, cliquer sur « Activer la caméra » pour donner l'autorisation.
+« Éteindre » éteint la caméra et désactive le démarrage automatique.
+Le réglage reste propre à cet appareil et ce navigateur. Il peut être effacé
+avec les données du site. Les photos ne sont pas enregistrées avec ce réglage.
 
 QUALITÉ
 Le volet « Qualité et mise au point » affiche la résolution réellement utilisée.

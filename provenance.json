@@ -1,13 +1,13 @@
 {
   "application": "Déclik",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "reference_source_commit": "568339db31972963e399b49543d063290d10a09c",
   "reference_publication_date": "2026-11-19",
   "files": {
     "dist/index.html": {
-      "sha256": "b8cc7d8c8435daa2b97ae9ae25db2b05fbfeafdd14bcfb606f44852f59b5403a"
+      "sha256": "2a45385a04a8e887b764edd42991e5876a06fd6fcc3341c97d648e976a95c1ac"
     }
   },
-  "patch_description": "Respecter les éléments masqués : galerie pleine visible uniquement à 6/6.",
-  "patch_date": "2026-11-29"
+  "patch_description": "Choix caméra mémorisé, aperçu agrandi et avertissement de sortie.",
+  "patch_date": "2026-12-18"
 }

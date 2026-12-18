@@ -4,14 +4,12 @@ Déclik utilise la webcam pour photographier ce que vous voulez montrer à ChatG
 Cliquez sur l'aperçu ou sur **Prendre et copier la photo**, puis collez l'image
 dans votre conversation avec **Ctrl + V** et envoyez votre question.
 
-Ce dépôt contient la **version 1.2.1**, issue de la version web 1.2 publiée le
-19 novembre 2026. Le correctif respecte les éléments masqués : le message
-« Galerie pleine » apparaît uniquement à six photos. La référence source de
-la version initiale et l'empreinte actuelle figurent dans `provenance.json`.
+Ce dépôt contient la **version 1.3.0**. La référence source de la version
+initiale et l'empreinte actuelle figurent dans `provenance.json`.
 
 ## Télécharger et utiliser
 
-Téléchargez [Déclik 1.2.1](https://github.com/Botaneo-project/declik/releases/tag/v1.2.1),
+Téléchargez [Déclik 1.3.0](https://github.com/Botaneo-project/declik/releases/tag/v1.3.0),
 extrayez le ZIP et ouvrez **index.html** dans Edge ou Chrome.
 Autorisez ensuite l'accès à la caméra. Aucun logiciel supplémentaire, compte
 propre à Déclik ou clé API n'est nécessaire pour cette version locale.
@@ -23,6 +21,11 @@ En téléchargeant le dépôt avec **Code > Download ZIP**, ouvrez plutôt
 
 - Capture au clic sur l'aperçu ou sur le bouton.
 - Choix de la caméra lorsque plusieurs sont détectées.
+- Option pour activer automatiquement la caméra aux prochaines ouvertures,
+  mémorisée dans ce navigateur ; elle est désactivée par défaut.
+- Agrandissement des photos au clic et affichage à leur taille réelle.
+- Avertissement du navigateur avant de quitter ou recharger une galerie non vide,
+  lorsque le navigateur prend en charge cet avertissement.
 - Galerie de six photos au maximum ; aucune photo n'est remplacée automatiquement.
 - Copie d'une photo ou de toute la galerie sous forme d'une seule planche numérotée.
 - Enregistrement individuel en PNG.
@@ -36,6 +39,15 @@ Les images sont traitées en mémoire dans le navigateur. Déclik n'envoie aucun
 photo à un serveur et n'utilise pas le microphone. Les photos disparaissent
 de la galerie lorsque la page est fermée ou rechargée. Les fichiers enregistrés
 et le contenu du presse-papiers ne sont pas effacés par cette fermeture.
+
+Seul le choix d'activation automatique est enregistré dans le stockage local
+du navigateur. Les photos ne sont pas enregistrées dans ce stockage.
+Le bouton **Éteindre** désactive également l'activation automatique.
+Au démarrage, l'accès automatique est tenté uniquement si le navigateur annonce
+que l'autorisation caméra est déjà accordée. Sinon, l'utilisateur doit cliquer
+sur **Activer la caméra**. L'autorisation reste gérée par le navigateur.
+Le choix ne se synchronise pas entre appareils et peut être effacé avec les
+données du site. Si le stockage local est bloqué, le réglage reste temporaire.
 
 Le collage puis l'envoi du message dans ChatGPT restent à votre initiative.
 Déclik ne lit pas vos conversations et ne s'y connecte pas automatiquement.
@@ -67,6 +79,8 @@ Pour vérifier l'intégrité et la syntaxe de la copie de référence, avec Node
 
 ```sh
 node scripts/verify.cjs
+node scripts/test-gallery.cjs
+node scripts/test-session.cjs
 ```
 
 Ce contrôle n'utilise pas de webcam et ne remplace pas le test dans le navigateur.
