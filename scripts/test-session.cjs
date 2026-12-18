@@ -4,20 +4,25 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const script = fs.readFileSync(path.join(__dirname, '../dist/index.html'), 'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
 const settle = async () => { for (let i=0;i<8;i++) await new Promise(resolve=>setImmediate(resolve)); };
-function boot({saved=null,permission='granted',blockedStorage=false,query=null,media=null}={}) {
+function boot({saved=null,permission='granted',blockedStorage=false,query=null,media=null,theme=null,systemDark=false}={}) {
   const elements=new Map(), listeners=new Map(), store=new Map();
   const calls={media:0,query:0,stopped:0};
   if(saved!==null)store.set('declik.camera.autoStart',saved);
+  if(theme!==null)store.set('declik.theme',theme);
   function element(){return {checked:false,disabled:false,hidden:false,children:[],classList:{add(){},remove(){},toggle(){}},addEventListener(name,fn){this.handlers??={};this.handlers[name]=fn;},setAttribute(){},removeAttribute(){},append(...nodes){this.children.push(...nodes);},prepend(node){this.children.unshift(node);},replaceChildren(...nodes){this.children=nodes;},remove(){},play:async()=>{},showModal(){this.open=true;},close(){this.open=false;this.handlers?.close?.();}};}
   const get=id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id);};
   const track={stop(){calls.stopped++;},getSettings:()=>({width:1920,height:1080,deviceId:'test'}),getCapabilities:()=>({})};
   const stream={getTracks:()=>[track],getVideoTracks:()=>[track]};
-  const context={document:{getElementById:get,createElement:()=>element()},window:{addEventListener:(name,fn)=>listeners.set(name,fn),removeEventListener:(name,fn)=>{if(listeners.get(name)===fn)listeners.delete(name);}},localStorage:{getItem:k=>{if(blockedStorage)throw Error('blocked');return store.get(k)||null;},setItem:(k,v)=>{if(blockedStorage)throw Error('blocked');store.set(k,v);}},navigator:{permissions:{query:async()=>{calls.query++;return query?query():{state:permission};}},mediaDevices:{getUserMedia:async()=>{calls.media++;return media?media(stream):stream;},enumerateDevices:async()=>[{kind:'videoinput',deviceId:'test',label:'Test webcam'}]}},Option:function(text,value){this.text=text;this.value=value;},URL:{createObjectURL:()=>`blob:test-${Math.random()}`,revokeObjectURL(){}},console};
+  const context={document:{documentElement:{dataset:{}},getElementById:get,createElement:()=>element()},window:{matchMedia:()=>({matches:systemDark,addEventListener(){}}),addEventListener:(name,fn)=>listeners.set(name,fn),removeEventListener:(name,fn)=>{if(listeners.get(name)===fn)listeners.delete(name);}},localStorage:{getItem:k=>{if(blockedStorage)throw Error('blocked');return store.get(k)||null;},setItem:(k,v)=>{if(blockedStorage)throw Error('blocked');store.set(k,v);}},navigator:{permissions:{query:async()=>{calls.query++;return query?query():{state:permission};}},mediaDevices:{getUserMedia:async()=>{calls.media++;return media?media(stream):stream;},enumerateDevices:async()=>[{kind:'videoinput',deviceId:'test',label:'Test webcam'}]}},Option:function(text,value){this.text=text;this.value=value;},URL:{createObjectURL:()=>`blob:test-${Math.random()}`,revokeObjectURL(){}},console};
   vm.createContext(context);vm.runInContext(script,context);
   return {context,get,store,calls,listeners,run:code=>vm.runInContext(code,context)};
 }
 (async()=>{
-  let page=boot();await settle();assert.equal(page.calls.query,0);assert.equal(page.calls.media,0);
+  let page=boot({systemDark:true});await settle();assert.equal(page.run('document.documentElement.dataset.theme'),'dark');page.get('themeToggle').onclick();assert.equal(page.store.get('declik.theme'),'light');
+  page=boot({systemDark:true,theme:'light'});await settle();assert.equal(page.run('document.documentElement.dataset.theme'),'light');
+  page=boot({theme:'dark'});await settle();assert.equal(page.run('document.documentElement.dataset.theme'),'dark');
+  page=boot({theme:'invalid'});await settle();assert.equal(page.run('document.documentElement.dataset.theme'),'light');
+  page=boot();await settle();assert.equal(page.calls.query,0);assert.equal(page.calls.media,0);
   page.get('autoCamera').checked=true;page.get('autoCamera').onchange();assert.equal(page.store.get('declik.camera.autoStart'),'true');
   page=boot({saved:'true'});await settle();assert.equal(page.calls.media,1);
   page.get('stop').onclick();assert.equal(page.store.get('declik.camera.autoStart'),'false');assert.equal(page.calls.stopped,1);

@@ -1,13 +1,13 @@
 {
   "application": "Déclik",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "reference_source_commit": "568339db31972963e399b49543d063290d10a09c",
   "reference_publication_date": "2026-11-19",
   "files": {
     "dist/index.html": {
-      "sha256": "2a45385a04a8e887b764edd42991e5876a06fd6fcc3341c97d648e976a95c1ac"
+      "sha256": "9c63aefa17b92cbb88bd5eb02f7fda153faf1f52679979a36602a28de26fdce4"
     }
   },
-  "patch_description": "Choix caméra mémorisé, aperçu agrandi et avertissement de sortie.",
+  "patch_description": "Interface simplifiée, réglages repliés et mode clair/sombre mémorisé.",
   "patch_date": "2026-12-18"
 }

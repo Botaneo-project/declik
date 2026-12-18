@@ -1,4 +1,4 @@
-DÉCLIK — Version 1.3.0
+DÉCLIK — Version 1.4.0
 
 1. Extraire toute l’archive dans un dossier.
 2. Ouvrir index.html dans Microsoft Edge ou Google Chrome.
@@ -18,6 +18,11 @@ pour continuer : aucune photo n’est remplacée automatiquement.
 déjà enregistrés. Fermer ou recharger la page efface la galerie.
 Le navigateur affiche un avertissement avant de quitter une galerie non vide
 lorsque cette fonction est prise en charge. Ce n'est pas une sauvegarde.
+
+APPARENCE
+Le bouton en haut à droite permet de passer du mode clair au mode sombre.
+Le choix est mémorisé dans ce navigateur. Sans choix, Déclik suit le thème de
+l'appareil. Les réglages de caméra et l'aide s'ouvrent au clic.
 
 CAMÉRA À L'OUVERTURE
 Cocher « Activer automatiquement la caméra à l’ouverture » pour mémoriser

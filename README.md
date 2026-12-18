@@ -4,12 +4,12 @@ Déclik utilise la webcam pour photographier ce que vous voulez montrer à ChatG
 Cliquez sur l'aperçu ou sur **Prendre et copier la photo**, puis collez l'image
 dans votre conversation avec **Ctrl + V** et envoyez votre question.
 
-Ce dépôt contient la **version 1.3.0**. La référence source de la version
+Ce dépôt contient la **version 1.4.0**. La référence source de la version
 initiale et l'empreinte actuelle figurent dans `provenance.json`.
 
 ## Télécharger et utiliser
 
-Téléchargez [Déclik 1.3.0](https://github.com/Botaneo-project/declik/releases/tag/v1.3.0),
+Téléchargez [Déclik 1.4.0](https://github.com/Botaneo-project/declik/releases/tag/v1.4.0),
 extrayez le ZIP et ouvrez **index.html** dans Edge ou Chrome.
 Autorisez ensuite l'accès à la caméra. Aucun logiciel supplémentaire, compte
 propre à Déclik ou clé API n'est nécessaire pour cette version locale.
@@ -18,6 +18,9 @@ En téléchargeant le dépôt avec **Code > Download ZIP**, ouvrez plutôt
 **dist/index.html** après extraction. Sur Mac, utilisez **⌘ + V** pour coller.
 
 ## Fonctions
+
+- Interface compacte avec les réglages et l’aide repliés.
+- Mode clair ou sombre, avec choix mémorisé dans ce navigateur.
 
 - Capture au clic sur l'aperçu ou sur le bouton.
 - Choix de la caméra lorsque plusieurs sont détectées.
@@ -40,7 +43,7 @@ photo à un serveur et n'utilise pas le microphone. Les photos disparaissent
 de la galerie lorsque la page est fermée ou rechargée. Les fichiers enregistrés
 et le contenu du presse-papiers ne sont pas effacés par cette fermeture.
 
-Seul le choix d'activation automatique est enregistré dans le stockage local
+Les choix d'activation automatique et de thème sont enregistrés dans le stockage local
 du navigateur. Les photos ne sont pas enregistrées dans ce stockage.
 Le bouton **Éteindre** désactive également l'activation automatique.
 Au démarrage, l'accès automatique est tenté uniquement si le navigateur annonce

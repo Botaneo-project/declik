@@ -1,15 +1,11 @@
-Déclik 1.3.0 — choix caméra mémorisé et vérification des photos
+Déclik 1.4.0 — interface allégée et mode sombre
 
-- Option « Activer automatiquement la caméra à l’ouverture », mémorisée dans
-  le navigateur et désactivée par défaut. L'autorisation caméra doit avoir été
-  accordée par le navigateur. Aucun nouvel accès n'est demandé automatiquement.
-- Le bouton « Éteindre » désactive aussi le démarrage automatique. L'arrêt
-  fonctionne également pendant une demande d'ouverture encore en cours.
-- Clic sur une photo pour l'agrandir, avec affichage à taille réelle et fermeture
-  par Échap ou le bouton Fermer.
-- Avertissement avant de quitter ou recharger une galerie non vide, lorsque
-  le navigateur le permet. Les photos restent temporaires.
+- Interface compacte : caméra, capture et galerie au premier plan.
+- Réglages de caméra et aide repliés, accessibles en un clic.
+- Mode clair ou sombre, mémorisé dans le navigateur. Au premier lancement,
+  Déclik suit le thème de l'appareil.
+- Aperçu agrandi des photos, choix d'activation de caméra, limite de galerie
+  et avertissement de sortie conservés.
 
-Vérifications : intégrité, syntaxe JavaScript, galerie, préférence activée ou
- désactivée, autorisation absente, stockage local indisponible, arrêt pendant
-l'ouverture, agrandissement et avertissement de sortie.
+Vérifications : intégrité, syntaxe JavaScript, galerie, session et thèmes.
+Les deux thèmes et la mémorisation ont été vérifiés dans le navigateur.

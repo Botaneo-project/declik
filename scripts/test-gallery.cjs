@@ -7,7 +7,7 @@ const html = fs.readFileSync(path.join(__dirname, '../dist/index.html'), 'utf8')
 assert.match(html, /\[hidden\]\s*\{\s*display\s*:\s*none\s*!important\s*\}/);
 const elements = new Map();
 const context = {
-  document: {getElementById(id) {
+  document: {documentElement:{dataset:{}},getElementById(id) {
     if (!elements.has(id)) elements.set(id, {setAttribute() {},addEventListener() {}});
     return elements.get(id);
   }},
