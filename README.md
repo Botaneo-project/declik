@@ -4,12 +4,12 @@ Déclik utilise la webcam pour photographier ce que vous voulez montrer à ChatG
 Cliquez sur l'aperçu ou sur **Prendre et copier la photo**, puis collez l'image
 dans votre conversation avec **Ctrl + V** et envoyez votre question.
 
-Ce dépôt contient la **version 1.4.1**. La référence source de la version
+Ce dépôt contient la **version 1.5.1**. La référence source de la version
 initiale et l'empreinte actuelle figurent dans `provenance.json`.
 
 ## Télécharger et utiliser
 
-Téléchargez [Déclik 1.4.1](https://github.com/Botaneo-project/declik/releases/tag/v1.4.1),
+Téléchargez [Déclik 1.5.1](https://github.com/Botaneo-project/declik/releases/tag/v1.5.1),
 extrayez le ZIP et ouvrez **index.html** dans Edge ou Chrome.
 Autorisez ensuite l'accès à la caméra. Aucun logiciel supplémentaire, compte
 propre à Déclik ou clé API n'est nécessaire pour cette version locale.
@@ -19,6 +19,7 @@ En téléchargeant le dépôt avec **Code > Download ZIP**, ouvrez plutôt
 
 ## Fonctions
 
+- Mise à jour automatique des onglets ouverts, sans rechargement d’une galerie contenant des photos.
 - Interface compacte avec les réglages et l’aide repliés.
 - Mode clair ou sombre, avec choix mémorisé dans ce navigateur.
 
@@ -65,7 +66,12 @@ Autorisez la caméra dans votre navigateur pour prendre les photos.
 Le dossier `dist/` peut être déposé sur un hébergement **HTTPS**, à la racine
 ou dans un sous-dossier. Il n'y a aucune compilation ni serveur applicatif.
 Sur Apache, son fichier `.htaccess` demande au navigateur de vérifier la version
-à chaque chargement. Un onglet déjà ouvert doit être rechargé pour être mis à jour.
+à chaque chargement. Déclik recherche aussi les nouvelles publications toutes les
+30 secondes quand il est visible, et au retour sur l’onglet. Il attend la fin
+d’une interaction, capture ou copie, puis recharge si la galerie est vide.
+Si des photos restent dans la galerie, il annonce la mise à jour et attend leur
+retrait pour éviter de les perdre. La caméra active est reprise après la mise
+à jour si le navigateur a déjà accordé son autorisation.
 Ajoutez l'adresse publiée aux favoris Chrome : avec le même compte Google et
 la synchronisation des favoris activée, le lien est accessible sur les autres
 appareils. Les photos et les permissions de caméra ne sont pas synchronisées.
@@ -87,8 +93,19 @@ Pour vérifier l'intégrité et la syntaxe de la copie de référence, avec Node
 node scripts/verify.cjs
 node scripts/test-gallery.cjs
 node scripts/test-session.cjs
+node scripts/test-updates.cjs
 ```
 
 Ce contrôle n'utilise pas de webcam et ne remplace pas le test dans le navigateur.
 Pour signaler un problème, indiquez navigateur, système, webcam et étapes
 dans les [issues du dépôt](https://github.com/Botaneo-project/declik/issues).
+
+## Préparer une publication
+
+Après toute modification, lancer `node scripts/prepare-release.cjs` avant les
+vérifications. Ce script recalcule le repère de publication et `dist/version.json`.
+Il détecte une modification même si le numéro de version n’a pas changé.
+Remplacer la page publiée, puis publier `version.json` en dernier. Les onglets
+chargés avec une version antérieure à 1.5 doivent être rechargés une seule fois
+pour installer ce mécanisme. Les fichiers locaux ouverts en `file:` ne sont
+pas concernés par les mises à jour en ligne.

@@ -1,7 +1,16 @@
-Déclik 1.4.1 — vue miroir
+Déclik 1.5.1 — onglets toujours à jour
 
-Case « Vue miroir » visible sous l’aperçu pour inverser la vue horizontalement.
-Choix mémorisé dans le navigateur. Les photos copiées et enregistrées restent
-dans leur sens d’origine. Le microphone n’est pas utilisé.
+La page est remplacée à la même adresse. Les onglets visibles détectent les
+nouvelles publications toutes les 30 secondes, et à leur retour au premier plan.
+Une galerie vide est mise à jour automatiquement après une courte pause.
+Les photos, une capture en cours et une copie en cours bloquent le rechargement.
+Une caméra active est reprise après mise à jour si elle est déjà autorisée.
 
-Vérifications : activation, désactivation, restauration et stockage indisponible.
+Les sauvegardes restent hors du dossier publié. Les photos ne sont pas stockées
+pour effectuer la mise à jour. Le manifeste est publié après la nouvelle page.
+
+Test en conditions réelles dans Chrome : un onglet 1.5.0 laissé ouvert est
+passé automatiquement en 1.5.1 après publication, sans rechargement manuel.
+La caméra active a été reprise. Les tests de non-régression couvrent la galerie
+non vide, la capture et la copie en cours, le réseau indisponible et une
+publication partielle.

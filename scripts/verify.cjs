@@ -14,4 +14,9 @@ for (const [file, expected] of Object.entries(provenance.files)) {
     new Function(script[1]);
   }
 }
-console.log(`OK : intégrité de Déclik ${provenance.version} et syntaxe JavaScript valide.`);
+const release=JSON.parse(fs.readFileSync(path.join(root,'dist/version.json'),'utf8'));
+const page=fs.readFileSync(path.join(root,'dist/index.html'),'utf8');
+assert.equal(release.build,page.match(/<meta name="declik-build" content="([a-f0-9]{64})">/)?.[1]);
+assert.equal(release.sha256,provenance.files['dist/index.html'].sha256);
+assert.equal(release.version,provenance.version);
+console.log(`OK : intégrité de Déclik ${provenance.version}, page/manifeste cohérents et syntaxe JavaScript valide.`);

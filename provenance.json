@@ -1,13 +1,16 @@
 {
   "application": "Déclik",
-  "version": "1.4.1",
+  "version": "1.5.1",
   "reference_source_commit": "568339db31972963e399b49543d063290d10a09c",
   "reference_publication_date": "2026-11-19",
   "files": {
     "dist/index.html": {
-      "sha256": "f2f7873601c81c0ac6f3b60e6525d8d2024b48680743b04363073f4491175a1c"
+      "sha256": "2ff37a6af00ef3860bc13519343d3627c231e44391ecc159520618ccb20533cc"
+    },
+    "dist/version.json": {
+      "sha256": "658d7e09e5a1009e4d0783e3f719f30cb3b8a832c0fba0a87788f12336f7d6f5"
     }
   },
-  "patch_description": "Vue miroir de l’aperçu avec préférence mémorisée.",
-  "patch_date": "2026-12-18"
+  "patch_description": "Mise à jour des onglets ouverts, galerie préservée et publication unique.",
+  "patch_date": "2026-12-21"
 }

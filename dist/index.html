@@ -5,6 +5,7 @@
 <title>Déclik · Webcam</title>
 <meta name="description" content="Prenez une photo, copiez-la et posez votre question dans ChatGPT. Vos photos restent sur votre appareil.">
 <meta name="theme-color" content="#f5f7f9">
+<meta name="declik-build" content="60c72615ddf0b507099719b3da652b5737e34cd44e431e24aab1a99cface0218">
 <style>
 [hidden]{display:none!important}
 :root{font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:light;--bg:#f5f7f9;--surface:#fff;--soft:#f0f3f5;--text:#202c35;--muted:#60717d;--line:#dde5ea;--accent:#176854;--accent-text:#fff;--ring:#408e7a;--shadow:0 6px 24px #24384806;background:var(--bg);color:var(--text)}
@@ -12,9 +13,11 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#11161c;--surface:#1a222b;--soft:#222d38;--text:#eaf1f6;--muted:#a8b8c5;--line:#33414e;--accent:#92dfc6;--accent-text:#112e25;--ring:#92dfc6;--shadow:none}}
 *{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,a,summary,input{touch-action:manipulation}button,select,a.download{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);padding:10px 14px;min-height:42px;font-size:14px;font-weight:550}button{cursor:pointer}button:disabled{opacity:.42;cursor:default}button:not(:disabled):hover,a.download:hover{border-color:var(--muted);background:var(--soft)}button.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}button.primary:not(:disabled):hover{filter:brightness(.93)}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,.viewer:focus-visible{outline:3px solid var(--ring);outline-offset:3px}a{color:var(--accent)}main{max-width:1120px;padding:26px 26px 18px;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.brand-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--accent);color:var(--accent-text)}.brand-icon svg{width:24px;height:24px}h1{font-size:26px;line-height:1.15;letter-spacing:-.9px;margin:0}h2{font-size:17px;font-weight:650;margin:0;letter-spacing:-.3px}.tagline{color:var(--muted);font-size:14px;margin:3px 0 0}.theme-toggle{white-space:nowrap;background:transparent}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;align-items:start}.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-width:0}.panel-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.controls{display:flex;gap:7px;flex-wrap:wrap}.camera-actions button{padding:7px 10px;min-height:36px;font-size:14px}#stop{background:transparent}.viewer{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:#101b22;border-radius:12px;overflow:hidden;color:#e5edf2;cursor:pointer}.viewer video{position:absolute;width:100%;height:100%;object-fit:contain}.viewer #placeholder{position:relative;z-index:1;text-align:center;padding:24px;color:#b8c9d3;pointer-events:none}.placeholder-icon{width:38px;height:38px;display:block;margin:0 auto 12px;color:#86a3b2}.viewer #placeholder strong{display:block;color:#eaf1f6;font-size:16px;font-weight:550}.viewer #placeholder small{color:#b8c9d3;display:block;margin-top:3px;font-size:14px}.shutter-bar{margin-top:12px}.shutter-bar button{width:100%;font-size:15px}#status{color:var(--muted);font-size:14px;padding:10px 0;min-height:40px}.settings{border-top:1px solid var(--line);padding-top:12px;margin-top:2px}summary{cursor:pointer;color:var(--muted);font-size:14px;font-weight:550;width:fit-content}details[open]>summary{color:var(--text);margin-bottom:12px}.remember-camera{display:flex;gap:9px;align-items:flex-start;font-size:14px}.remember-camera input{width:17px;height:17px;flex-shrink:0;margin:3px 0 0;accent-color:var(--accent)}small{font-size:13px;color:var(--muted);line-height:1.6;display:block}#cameraPreference{margin:5px 0 14px 26px}.camera-bar{margin:12px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}label{font-size:14px}select{max-width:100%;padding-right:30px}#resolution{margin:12px 0}#focusMode{display:block;margin:7px 0}#focusManual input{width:100%;accent-color:var(--accent)}#focusInfo{margin:8px 0 0}.count{font-size:13px;font-weight:550;white-space:nowrap;background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:3px 9px;color:var(--muted)}.gallery-note{font-size:14px;color:var(--muted);margin:0 0 14px;line-height:1.6}.gallery-note kbd{font:inherit;font-weight:600;color:var(--text)}#copyAll{width:100%;margin-bottom:16px}#empty{text-align:center;border:1px dashed var(--line);border-radius:12px;padding:40px 18px;margin:0;color:var(--muted);font-size:14px;line-height:1.7}#empty svg{width:34px;height:34px;display:block;margin:0 auto 10px;color:var(--muted)}#empty strong{display:block;font-weight:550;color:var(--text)}#limit{margin:-4px 0 12px;color:var(--accent)}#photos{display:grid;gap:14px;max-height:62vh;overflow:auto;scrollbar-width:thin}.photo{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}.photo-preview{display:block;width:100%;border:0;border-radius:0;padding:0;min-height:0;background:var(--soft);cursor:zoom-in}.photo-preview img{display:block;width:100%;max-height:180px;object-fit:contain}.photo .controls{padding:8px;gap:5px}.photo .controls>*{flex:1;text-align:center;font-size:13px;padding:7px 8px;min-height:34px;white-space:nowrap}.download{text-decoration:none;display:inline-block}.help{margin-top:18px}.help p{max-width:760px;font-size:14px;color:var(--muted);line-height:1.7;margin:10px 0}.help strong{color:var(--text)}footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:18px;padding-top:12px;font-size:12px;color:var(--muted)}.photo-dialog{width:min(96vw,1400px);max-height:94vh;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface);color:var(--text)}.photo-dialog::backdrop{background:#071019d9}.photo-dialog header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}.photo-dialog h2{font-size:16px}.photo-dialog img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:var(--soft);cursor:zoom-in}.photo-dialog img.zoomed{max-height:none;width:auto;max-width:none;cursor:zoom-out}.photo-dialog p{font-size:14px;color:var(--muted);margin:8px 0 0}.preview-stage{overflow:auto;max-height:78vh}@media(max-width:740px){main{padding:18px 14px}.layout{grid-template-columns:1fr;gap:14px}.topbar{margin-bottom:18px}.panel{padding:14px}.tagline{font-size:13px}.brand{gap:9px}.brand-icon{width:36px;height:36px;border-radius:11px}h1{font-size:24px}.theme-toggle{font-size:13px;padding:8px 10px}#photos{max-height:none}.photo-preview img{max-height:250px}}
 </style>
+<style>.update-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;margin:0 0 18px;border:1px solid var(--accent);border-radius:12px;background:var(--soft);font-size:14px}.update-notice p{margin:0;color:var(--text)}.update-notice button{flex-shrink:0}@media(max-width:500px){.update-notice{align-items:flex-start;flex-direction:column}}</style>
 <style>.preview-options{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.preview-options #status{flex:1;min-width:0}.mirror-option{display:flex;align-items:center;gap:7px;white-space:nowrap;color:var(--muted);font-size:14px;padding-top:10px;cursor:pointer}.mirror-option input{width:16px;height:16px;margin:0;accent-color:var(--accent)}</style>
 <main>
 <header class="topbar"><div class="brand"><div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 5l1.5-2h5L16 5h3a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/><circle cx="12" cy="13" r="4"/></svg></div><div><h1>Déclik</h1><p class="tagline">Une photo, puis on en parle.</p></div></div><button id="themeToggle" class="theme-toggle" aria-pressed="false">Mode sombre</button></header>
+<div id="updateNotice" class="update-notice" role="status" aria-live="polite" hidden><p id="updateMessage"></p><button id="applyUpdate">Mettre à jour</button></div>
 <div class="layout">
 <section class="panel" aria-label="Webcam"><div class="panel-heading"><h2>Caméra</h2><div class="controls camera-actions"><button id="start">Activer la caméra</button><button id="stop" disabled>Éteindre</button></div></div>
 <div class="viewer" id="shutter" role="button" tabindex="0" aria-label="Prendre et copier une photo depuis l’aperçu"><span id="placeholder"><svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg><strong>Prêt à montrer quelque chose ?</strong><small>Active la caméra, puis clique sur l’aperçu.</small></span><video id="video" autoplay playsinline muted></video></div>
@@ -28,7 +31,7 @@
 <aside class="panel"><div class="panel-heading"><h2>Tes photos</h2><strong id="count" class="count" role="status">0/6 photos</strong></div><p class="gallery-note">Copie tes photos, puis <kbd>Ctrl + V</kbd> dans ChatGPT.</p><small id="limit" hidden>Galerie pleine. Retire une photo pour continuer.</small><button id="copyAll" class="primary" disabled>Copier toutes les photos (0)</button><div id="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="M3 16l5-5 5 5 3-3 5 5"/></svg><strong>Ta première photo arrive ici.</strong>Jusqu’à 6 photos, à agrandir au clic.</div><div id="photos"></div></aside>
 </div>
 <details class="help"><summary>Comment ça marche ?</summary><p>Clique sur l’aperçu ou sur <strong>Prendre et copier la photo</strong>, puis colle l’image dans ta conversation ChatGPT et envoie ta question. La copie groupée réunit les photos dans une seule planche numérotée. Sur Mac, utilise <strong>⌘ + V</strong>.</p><p>Les photos restent dans cette fenêtre. Pense à les copier ou à les enregistrer avant de fermer ou recharger la page. Le micro n’est pas utilisé et aucune photo n’est envoyée automatiquement.</p><p>Pour retrouver Déclik sur tes autres appareils, ajoute son adresse aux favoris Chrome avec <strong>Ctrl + D</strong> (ou <strong>⌘ + D</strong> sur Mac), puis active la synchronisation des favoris avec le même compte Google. Les photos et les préférences restent propres à ce navigateur.</p></details>
-<footer><span>Photos traitées sur ton appareil · Aucun envoi automatique</span><span>Déclik 1.4.1</span></footer>
+<footer><span>Photos traitées sur ton appareil · Aucun envoi automatique</span><span>Déclik 1.5.1</span></footer>
 </main>
 <dialog id="photoDialog" class="photo-dialog" aria-labelledby="photoTitle"><header><h2 id="photoTitle">Vérifier la photo</h2><button id="closePhoto" autofocus>Fermer</button></header><div class="preview-stage"><img id="largePhoto" alt=""></div><p>Clique pour voir la taille réelle. Échap pour fermer.</p></dialog>
 <script>
@@ -59,7 +62,7 @@ $('themeToggle').onclick=()=>{
 window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{
  try{if(!localStorage.getItem(themeKey))applyTheme(systemTheme());}catch{}
 });
-let stream=null,starting=false,sequence=0,capturing=false,cameraRequest=0;
+let stream=null,starting=false,sequence=0,capturing=false,copying=false,cameraRequest=0;
 const photos=[];
 const status=message=>{$('status').textContent=message;};
 const cameraPreferenceKey='declik.camera.autoStart';
@@ -74,11 +77,13 @@ $('autoCamera').onchange=()=>{
  status($('autoCamera').checked?'Activation automatique mémorisée pour les prochaines ouvertures.':'La caméra restera éteinte aux prochaines ouvertures.');
 };
 async function restoreCameraPreference(){
- if(!$('autoCamera').checked)return;
+ let resumeAfterUpdate=false;
+ try{resumeAfterUpdate=sessionStorage.getItem('declik.update.resumeCamera')==='true';sessionStorage.removeItem('declik.update.resumeCamera');}catch{}
+ if(!$('autoCamera').checked&&!resumeAfterUpdate)return;
  try{
   const permission=await navigator.permissions.query({name:'camera'});
-  if(!$('autoCamera').checked||stream||starting)return;
-  if(permission.state==='granted')await start(undefined,true);
+  if((!$('autoCamera').checked&&!resumeAfterUpdate)||stream||starting)return;
+  if(permission.state==='granted')await start(undefined,!resumeAfterUpdate);
   else status('Activation automatique mémorisée. Clique sur « Activer la caméra » pour autoriser son accès dans ce navigateur.');
  }catch{if(!stream&&!starting)status('Activation automatique mémorisée. Clique sur « Activer la caméra » ; ce navigateur ne permet pas de vérifier son autorisation à l’avance.');}
 }
@@ -95,7 +100,7 @@ function openPhoto(item){
 $('closePhoto').onclick=()=>$('photoDialog').close();
 $('largePhoto').onclick=()=>$('largePhoto').classList.toggle('zoomed');
 $('photoDialog').addEventListener('close',()=>{$('largePhoto').removeAttribute('src');});
-function updateCount(){$('copyAll').disabled=photos.length===0;$('copyAll').textContent=`Copier toutes les photos (${photos.length})`;$('count').textContent=`${photos.length}/6 photos`;$('limit').hidden=photos.length<6;$('capture').disabled=!stream||capturing||photos.length>=6;$('shutter').setAttribute('aria-disabled',String($('capture').disabled));}
+function updateCount(){$('copyAll').disabled=photos.length===0||copying;$('copyAll').textContent=`Copier toutes les photos (${photos.length})`;$('count').textContent=`${photos.length}/6 photos`;$('limit').hidden=photos.length<6;$('capture').disabled=!stream||capturing||photos.length>=6;$('shutter').setAttribute('aria-disabled',String($('capture').disabled));refreshUpdateNotice();}
 function stop(){cameraRequest++;starting=false;$('start').disabled=false;if(stream)stream.getTracks().forEach(track=>track.stop());stream=null;$('video').srcObject=null;$('stop').disabled=true;$('capture').disabled=true;$('camera').disabled=true;$('placeholder').hidden=false;$('focusControls').hidden=true;$('resolution').textContent='Caméra éteinte.';$('focusInfo').textContent='Active la caméra pour détecter ses réglages.';updateCount();}
 function setupQuality(){
  const track=stream.getVideoTracks()[0],settings=track.getSettings();
@@ -137,9 +142,9 @@ async function start(deviceId,automatic=false){
   updateCount();
   status('Prêt. Cadre ton sujet, puis prends une photo.');
  }catch(error){if(request!==cameraRequest)return;stop();status(error.name==='NotAllowedError'?'Accès refusé. Autorise la caméra dans les réglages du navigateur, puis réessaie.':error.name==='NotFoundError'?'Aucune caméra détectée. Branche ta webcam, puis réessaie.':error.name==='NotReadableError'?'Caméra indisponible. Ferme les autres applications qui l’utilisent et réessaie.':'Impossible d’ouvrir la caméra. Utilise Edge ou Chrome depuis le lanceur fourni.');}
- finally{if(request===cameraRequest){starting=false;$('start').disabled=false;}}
+ finally{if(request===cameraRequest){starting=false;$('start').disabled=false;refreshUpdateNotice();}}
 }
-async function copy(blob){if(!navigator.clipboard?.write||!window.ClipboardItem)throw new Error('clipboard unavailable');await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);}
+async function copy(blob){copying=true;try{if(!navigator.clipboard?.write||!window.ClipboardItem)throw new Error('clipboard unavailable');await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);}finally{copying=false;refreshUpdateNotice();}}
 function addPhoto(blob){
  if(photos.length>=6)return;
  const item={blob,url:URL.createObjectURL(blob)};photos.unshift(item);
@@ -185,15 +190,68 @@ async function makeSheet(blobs){
 }
 $('copyAll').onclick=async()=>{
  const blobs=photos.slice().reverse().map(p=>p.blob);if(!blobs.length)return;
- $('copyAll').disabled=true;status('Préparation de la planche de photos…');
+ copying=true;$('copyAll').disabled=true;status('Préparation de la planche de photos…');
  try{
  if(!navigator.clipboard?.write||!window.ClipboardItem)throw new Error('clipboard');
  const sheet=makeSheet(blobs);
  await navigator.clipboard.write([new ClipboardItem({'image/png':sheet})]);
  status(`${blobs.length} photo(s) copiée(s) dans une seule image. Reviens dans ChatGPT et fais Ctrl + V.`);
  }catch{status('Copie groupée refusée par le navigateur. Réessaie dans Edge ou Chrome, ou copie les photos séparément.');}
- finally{updateCount();}
+ finally{copying=false;updateCount();}
 };
+const currentBuild=document.querySelector?.('meta[name="declik-build"]')?.content||'';
+let pendingBuild=null,updateCheckInFlight=false,updateReloading=false,updateTimer=null,updatePoll=null,lastInteraction=Date.now();
+function refreshUpdateNotice(){
+ if(!pendingBuild||updateReloading)return;
+ $('updateNotice').hidden=false;
+ $('applyUpdate').disabled=photos.length>0||capturing||starting||copying;
+ $('updateMessage').textContent=photos.length?'Une nouvelle version est prête. Copie ou enregistre tes photos, puis retire-les pour mettre à jour sans les perdre.':'Nouvelle version prête. Mise à jour automatique dans un instant…';
+ clearTimeout(updateTimer);updateTimer=setTimeout(()=>installUpdate(),Math.max(500,5000-(Date.now()-lastInteraction)));
+}
+function installUpdate(manual=false){
+ if(!pendingBuild||updateReloading||photos.length||capturing||starting||copying||$('photoDialog').open||document.visibilityState==='hidden')return false;
+ if(!manual&&Date.now()-lastInteraction<5000){refreshUpdateNotice();return false;}
+ if(stream){
+  try{sessionStorage.setItem('declik.update.resumeCamera','true');}
+  catch{if(!manual){$('updateMessage').textContent='Nouvelle version prête. Clique sur « Mettre à jour » pour relancer la caméra après la mise à jour.';return false;}}
+ }
+ updateReloading=true;clearTimeout(updateTimer);$('applyUpdate').disabled=true;
+ window.location.reload();return true;
+}
+$('applyUpdate').onclick=()=>installUpdate(true);
+async function checkForUpdates(){
+ if(!currentBuild||updateCheckInFlight||updateReloading||document.visibilityState==='hidden'||!/^https?:$/.test(window.location?.protocol||''))return;
+ updateCheckInFlight=true;
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);
+ try{
+  const response=await fetch(new URL('version.json',window.location.href),{cache:'no-store',credentials:'omit',signal:controller.signal});
+  if(!response.ok)return;
+  const release=await response.json();
+  if(typeof release.build!=='string'||!/^([a-f0-9]{64})$/.test(release.build))return;
+  if(release.build===currentBuild){pendingBuild=null;$('updateNotice').hidden=true;clearTimeout(updateTimer);return;}
+  // Only reload once the matching page is actually available on the server.
+  const page=await fetch(new URL('index.html',window.location.href),{cache:'no-store',credentials:'omit',signal:controller.signal});
+  if(!page.ok)return;
+  const html=await page.text();
+  const availableBuild=html.match(/<meta name="declik-build" content="([a-f0-9]{64})">/)?.[1];
+  if(availableBuild!==release.build)return;
+  pendingBuild=release.build;refreshUpdateNotice();
+ }catch{ /* Keep the current session usable offline or during a deployment. */ }
+ finally{clearTimeout(timeout);updateCheckInFlight=false;}
+}
+function beginUpdateChecks(){
+ if(!/^https?:$/.test(window.location?.protocol||''))return;
+ if(!updatePoll)updatePoll=setInterval(checkForUpdates,30000);
+ checkForUpdates();
+}
+if(/^https?:$/.test(window.location?.protocol||'')){
+ for(const name of ['pointerdown','keydown','input'])document.addEventListener(name,()=>{lastInteraction=Date.now();if(pendingBuild)refreshUpdateNotice();},{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='hidden'){checkForUpdates();refreshUpdateNotice();}});
+ window.addEventListener('online',checkForUpdates);
+ window.addEventListener('pagehide',()=>{clearInterval(updatePoll);updatePoll=null;clearTimeout(updateTimer);});
+ window.addEventListener('pageshow',beginUpdateChecks);
+ beginUpdateChecks();
+}
 window.addEventListener('pagehide',event=>{stop();if(!event.persisted){photos.forEach(p=>URL.revokeObjectURL(p.url));}});
 window.addEventListener('pageshow',event=>{if(event.persisted)restoreCameraPreference();});
 restoreCameraPreference();

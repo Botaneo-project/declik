@@ -1,4 +1,4 @@
-DÉCLIK — Version 1.4.1
+DÉCLIK — Version 1.5.1
 
 1. Extraire toute l’archive dans un dossier.
 2. Ouvrir index.html dans Microsoft Edge ou Google Chrome.
@@ -58,3 +58,12 @@ VUE MIROIR
 La case « Vue miroir », sous l’aperçu, inverse la vue horizontalement.
 Ce choix est mémorisé dans ce navigateur. Les photos copiées ou enregistrées
 restent dans leur sens d’origine pour conserver les textes lisibles.
+
+MISES À JOUR AUTOMATIQUES
+La version en ligne reste à la même adresse. Un onglet visible vérifie les
+nouvelles publications toutes les 30 secondes et à son retour au premier plan.
+Si la galerie est vide, la mise à jour se fait après quelques secondes sans
+interaction. Si elle contient des photos, les copier ou enregistrer puis les
+retirer permet la mise à jour. Aucune photo n’est effacée automatiquement.
+Un onglet chargé avant la version 1.5 doit être rechargé une dernière fois pour
+activer ce fonctionnement. La version locale sur fichier ne se met pas à jour.
