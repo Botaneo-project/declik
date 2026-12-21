@@ -1,11 +1,7 @@
-Déclik 1.4.0 — interface allégée et mode sombre
+Déclik 1.4.1 — vue miroir
 
-- Interface compacte : caméra, capture et galerie au premier plan.
-- Réglages de caméra et aide repliés, accessibles en un clic.
-- Mode clair ou sombre, mémorisé dans le navigateur. Au premier lancement,
-  Déclik suit le thème de l'appareil.
-- Aperçu agrandi des photos, choix d'activation de caméra, limite de galerie
-  et avertissement de sortie conservés.
+Case « Vue miroir » visible sous l’aperçu pour inverser la vue horizontalement.
+Choix mémorisé dans le navigateur. Les photos copiées et enregistrées restent
+dans leur sens d’origine. Le microphone n’est pas utilisé.
 
-Vérifications : intégrité, syntaxe JavaScript, galerie, session et thèmes.
-Les deux thèmes et la mémorisation ont été vérifiés dans le navigateur.
+Vérifications : activation, désactivation, restauration et stockage indisponible.

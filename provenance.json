@@ -1,13 +1,13 @@
 {
   "application": "Déclik",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "reference_source_commit": "568339db31972963e399b49543d063290d10a09c",
   "reference_publication_date": "2026-11-19",
   "files": {
     "dist/index.html": {
-      "sha256": "9c63aefa17b92cbb88bd5eb02f7fda153faf1f52679979a36602a28de26fdce4"
+      "sha256": "f2f7873601c81c0ac6f3b60e6525d8d2024b48680743b04363073f4491175a1c"
     }
   },
-  "patch_description": "Interface simplifiée, réglages repliés et mode clair/sombre mémorisé.",
+  "patch_description": "Vue miroir de l’aperçu avec préférence mémorisée.",
   "patch_date": "2026-12-18"
 }
