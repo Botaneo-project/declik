@@ -64,6 +64,8 @@ Autorisez la caméra dans votre navigateur pour prendre les photos.
 
 Le dossier `dist/` peut être déposé sur un hébergement **HTTPS**, à la racine
 ou dans un sous-dossier. Il n'y a aucune compilation ni serveur applicatif.
+Sur Apache, son fichier `.htaccess` demande au navigateur de vérifier la version
+à chaque chargement. Un onglet déjà ouvert doit être rechargé pour être mis à jour.
 Ajoutez l'adresse publiée aux favoris Chrome : avec le même compte Google et
 la synchronisation des favoris activée, le lien est accessible sur les autres
 appareils. Les photos et les permissions de caméra ne sont pas synchronisées.
